@@ -1,0 +1,27 @@
+# Segredos e configurações sensíveis
+.env
+.env.*
+!.env.example
+LocalSettings.php
+
+# Banco de dados e dumps
+db/
+*.sql
+*.sql.gz
+*.sql.xz
+*.sql.zst
+*.bak
+
+# Backups e arquivos de mídia/uploads
+backup/
+backups/
+backup.log
+images/
+
+# Arquivos temporários, logs e editores
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db

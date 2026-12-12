@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - "127.0.0.1:8080:80"
+      - "127.0.0.1:8082:80"
 
     volumes:
       - ./images:/var/www/html/images
@@ -30,6 +30,7 @@ services:
       PMA_PORT: 3306
       PMA_ARBITRARY: 0
       UPLOAD_LIMIT: 64M
+      PMA_ABSOLUTE_URI: "https://ts.net"
     ports:
       - "127.0.0.1:8081:80"
 

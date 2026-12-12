@@ -7,3 +7,5 @@ RUN set -eux; \
     chown -R www-data:www-data /var/www/html/extensions/UserMerge
 
 COPY security-files.conf /etc/apache2/conf-enabled/security-files.conf
+
+RUN echo "Alias /mediawiki /var/www/html" > /etc/apache2/conf-enabled/mediawiki.conf

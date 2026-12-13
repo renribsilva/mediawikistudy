@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
+umask 077
 
 BASE_DIR="/home/renato/Área de trabalho/SERVICES/mediawiki"
-ENV_FILE="$BASE_DIR/docker/.env"
+ENV_FILE="$BASE_DIR/.env"
 BACKUP_DIR="$BASE_DIR/backup"
 DB_CONTAINER="mediawiki-db"
 
@@ -16,11 +17,18 @@ fi
 
 DB_NAME="${MARIADB_DATABASE:-mediawiki}"
 DB_ROOT_PW="${MARIADB_ROOT_PASSWORD:-$(docker exec "$DB_CONTAINER" printenv MARIADB_ROOT_PASSWORD)}"
-OUT_FILE="$BACKUP_DIR/db_$(date +%F_%H%M).sql.gz"
+STAMP="$(date +%F_%H%M)"
+OUT_FILE="$BACKUP_DIR/db_${STAMP}.sql.gz"
 
 docker exec "$DB_CONTAINER" mariadb-dump \
   -u root -p"$DB_ROOT_PW" \
   --single-transaction --routines --triggers \
-  "$DB_NAME" | gzip > "$OUT_FILE"
+  "$DB_NAME" | gzip >"$OUT_FILE"
 
-find "$BACKUP_DIR" -name "db_*.sql.gz" -type f -mtime +14 -delete
+# Cópia do LocalSettings.php junto com o dump (contém senha e chaves; fica 600).
+if [ -f "$BASE_DIR/LocalSettings.php" ]; then
+  cp "$BASE_DIR/LocalSettings.php" "$BACKUP_DIR/LocalSettings_${STAMP}.php"
+fi
+
+find "$BACKUP_DIR" \( -name "db_*.sql.gz" -o -name "LocalSettings_*.php" \) \
+  -type f -mtime +14 -delete

@@ -1,15 +1,16 @@
 {
   "name": "WikiStudyMerge",
-  "manifest_version": 2,
-  "version": "1.0.0",
-  "type": "other",
+  "author": "WikiStudy",
+  "version": "0.1.0",
+  "description": "Exposes an API endpoint to trigger UserMerge.",
   "requires": {
-    "MediaWiki": ">= 1.46.0"
+    "MediaWiki": ">= 1.39.0"
+  },
+  "APIModules": {
+    "wikistudymerge": "MediaWiki\\Extension\\WikiStudyMerge\\Api\\ApiWikiStudyMerge"
   },
   "AutoloadNamespaces": {
     "MediaWiki\\Extension\\WikiStudyMerge\\": "includes/"
   },
-  "APIModules": {
-    "wikistudymerge": "MediaWiki\\Extension\\WikiStudyMerge\\Api\\ApiWikiStudyMerge"
-  }
+  "manifest_version": 2
 }

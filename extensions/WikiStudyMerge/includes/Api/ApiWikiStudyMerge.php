@@ -13,7 +13,7 @@ use Wikimedia\ParamValidator\ParamValidator;
 class ApiWikiStudyMerge extends ApiBase {
 
     private const INSTITUTIONAL_USERNAME =
-        'WS01a26b63-4f24-7f00-9114-c5e4e2adb4ae';
+        'WS01a27b72-cdf3-7d9c-8852-560c1a5859f1';
 
     private const BUREAUCRAT_USERNAME = 'WikiBureau';
 

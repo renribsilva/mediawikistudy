@@ -12,5 +12,8 @@
   "AutoloadNamespaces": {
     "MediaWiki\\Extension\\WikiStudyMerge\\": "includes/"
   },
+  "Hooks": {
+    "LoadExtensionSchemaUpdates": "MediaWiki\\Extension\\WikiStudyMerge\\Hooks::onLoadExtensionSchemaUpdates"
+  },
   "manifest_version": 2
 }

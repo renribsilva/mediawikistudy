@@ -10,6 +10,7 @@ services:
     volumes:
       - ./images:/var/www/html/images
       - ./LocalSettings.php:/var/www/html/LocalSettings.php
+      - ./extensions/WikiStudyMerge:/var/www/html/extensions/WikiStudyMerge:ro
 
     depends_on:
       database:

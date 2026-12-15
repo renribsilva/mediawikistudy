@@ -1,4 +1,5 @@
 {
   "wikistudymerge-invalid-source": "The source account does not exist.",
-  "wikistudymerge-invalid-target": "The target account does not exist."
+  "wikistudymerge-invalid-target": "The target account does not exist.",
+  "wikistudymerge-operation-uncertain": "The operation status could not be safely confirmed. Administrative verification is required before retrying."
 }

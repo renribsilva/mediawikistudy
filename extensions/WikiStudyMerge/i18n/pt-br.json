@@ -1,4 +1,5 @@
 {
   "wikistudymerge-invalid-source": "A conta de origem não existe.",
-  "wikistudymerge-invalid-target": "A conta de destino não existe."
+  "wikistudymerge-invalid-target": "A conta de destino não existe.",
+  "wikistudymerge-operation-uncertain": "Não foi possível confirmar com segurança o estado da operação. É necessária uma verificação administrativa antes de tentar novamente."
 }

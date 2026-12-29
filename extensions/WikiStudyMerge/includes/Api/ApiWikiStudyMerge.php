@@ -12,8 +12,17 @@ use Wikimedia\ParamValidator\ParamValidator;
 
 class ApiWikiStudyMerge extends ApiBase {
 
-    private const INSTITUTIONAL_USERNAME =
-        'WS01a27b72-cdf3-7d9c-8852-560c1a5859f1';
+    private static function getInstitutionalUsername(): string {
+        $username = getenv( 'MEDIAWIKI_INSTITUTIONAL_USERNAME' );
+
+        if ( $username === false || trim( $username ) === '' ) {
+          throw new \RuntimeException(
+              'MEDIAWIKI_INSTITUTIONAL_USERNAME não está configurada.'
+          ); 
+        }
+
+        return trim( $username );
+    }
 
     private const BUREAUCRAT_USERNAME = 'WikiBureau';
 
@@ -29,7 +38,7 @@ class ApiWikiStudyMerge extends ApiBase {
 
         // Impede a conta institucional e a conta burocrata como origem.
         if (
-            $sourceUsername === self::INSTITUTIONAL_USERNAME ||
+            $sourceUsername === self::getInstitutionalUsername() ||
             $sourceUsername === self::BUREAUCRAT_USERNAME
         ) {
             $this->dieWithError(
@@ -52,7 +61,7 @@ class ApiWikiStudyMerge extends ApiBase {
             ->newFromUserIdentity( $targetIdentity );
 
         // Garante que o destino seja a conta institucional.
-        if ( $targetUser->getName() !== self::INSTITUTIONAL_USERNAME ) {
+        if ( $targetUser->getName() !== self::getInstitutionalUsername() ) {
             $this->dieWithError(
                 [ 'apierror-invalidparam', 'to' ],
                 'invalidtarget'

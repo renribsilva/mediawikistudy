@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    environment:
+      MEDIAWIKI_INSTITUTIONAL_USERNAME: ${MEDIAWIKI_INSTITUTIONAL_USERNAME}
     image: wikistudy-mediawiki:1.46.4
     container_name: mediawiki
     restart: unless-stopped

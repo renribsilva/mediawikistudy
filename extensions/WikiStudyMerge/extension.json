@@ -6,6 +6,11 @@
   "requires": {
     "MediaWiki": ">= 1.39.0"
   },
+  "MessagesDirs": {
+    "WikiStudyMerge": [
+      "i18n"
+    ]
+  },
   "APIModules": {
     "wikistudymerge": "MediaWiki\\Extension\\WikiStudyMerge\\Api\\ApiWikiStudyMerge"
   },

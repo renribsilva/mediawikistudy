@@ -6,7 +6,7 @@ services:
     environment:
       MEDIAWIKI_INSTITUTIONAL_USERNAME: ${MEDIAWIKI_INSTITUTIONAL_USERNAME}
     image: wikistudy-mediawiki:1.46.4
-    container_name: mediawiki
+    container_name: mediawiki-study
     restart: unless-stopped
 
     volumes:
@@ -20,7 +20,7 @@ services:
 
   phpmyadmin:
     image: phpmyadmin:5-apache
-    container_name: wikistudy-phpmyadmin
+    container_name: mediawiki-phpmyadmin
     restart: unless-stopped
     depends_on:
       database:
